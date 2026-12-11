@@ -124,3 +124,5 @@ Sem o cabeçalho `Authorization`, a resposta é `401`.
 | Porta 80 em uso | Defina `APP_PORT=8080` no `.env` e acesse http://localhost:8080 |
 | Banco sem usuário ou sem tabelas após alterar o `.env` | Execute `sail down -v` para recriar o volume do banco e repita o passo 3 |
 | Erro de matrícula duplicada ao rodar o seeder de novo | Use `sail artisan migrate:fresh --seed` |
+| `container with given ID already exists` ao rodar `sail up -d` | Execute `sail down` e depois `sail up -d` |
+| `failed to extract layer` ou `content digest not found` ao subir os containers | Limpe o cache do Docker e reconstrua a imagem: `docker builder prune -af`, `sail build --no-cache` e `sail up -d` |
