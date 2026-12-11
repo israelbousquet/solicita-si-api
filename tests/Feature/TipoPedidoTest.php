@@ -3,14 +3,24 @@
 namespace Tests\Feature;
 
 use App\Models\TipoPedido;
+use App\Models\User;
 use Database\Seeders\TipoPedidoSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
 class TipoPedidoTest extends TestCase
 {
     // Refresh para utilizar banco de teste, conseguindo recriar a cada execução
     use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // Testa como usuario logado
+        Sanctum::actingAs(User::factory()->create());
+    }
 
     // Apenas testa retorno do get padrao, para garantir contrato da api
     public function test_lista_campos_regulares(): void
