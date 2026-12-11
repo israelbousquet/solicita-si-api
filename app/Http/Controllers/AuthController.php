@@ -10,10 +10,11 @@ use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
-    public function login(Request $request): JsonResponse {
+    public function login(Request $request): JsonResponse
+    {
         $dados = $request->validate([
             'matricula' => ['required', 'string', 'max:10'],
-            'password' => ['required', 'string']
+            'password' => ['required', 'string'],
         ]);
 
         $user = User::where('matricula', $dados['matricula'])->first();
@@ -21,7 +22,7 @@ class AuthController extends Controller
         if (! $user || ! Hash::check($dados['password'], $user->password)) {
             return response()->json(['message' => 'Matrícula ou senha inválidas.'], 401);
         }
- 
+
         $token = $user->createToken('api', ['*'], now()->addMinutes(60));
 
         return response()->json([
@@ -31,7 +32,8 @@ class AuthController extends Controller
         ]);
     }
 
-    public function logout(Request $request): Response {
+    public function logout(Request $request): Response
+    {
         $request->user()->currentAccessToken()->delete();
 
         return response()->noContent();
