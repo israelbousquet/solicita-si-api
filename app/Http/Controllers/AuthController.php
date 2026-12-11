@@ -20,7 +20,15 @@ class AuthController extends Controller
         $user = User::where('matricula', $dados['matricula'])->first();
 
         if (! $user || ! Hash::check($dados['password'], $user->password)) {
-            return response()->json(['message' => 'Matrícula ou senha inválidas.'], 401);
+            return response()->json([
+                'message' => 'Matrícula ou senha inválidas.',
+            ], 401);
+        }
+
+        if (! $user()->contaAtiva()) {
+            return response()->json([
+                'message' => 'Conta do usuário inativa ou e-mail não verificado.',
+            ], 403);
         }
 
         $token = $user->createToken('api', ['*'], now()->addMinutes(60));

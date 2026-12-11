@@ -8,10 +8,10 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens;
 
 #[Fillable(['name', 'email', 'password'])]
 #[Hidden(['password', 'remember_token'])]
@@ -36,5 +36,11 @@ class User extends Authenticatable
     public function pedidos(): HasMany
     {
         return $this->hasMany(Pedido::class);
+    }
+
+    // Facilita comparação de conta ativa, respeitando contrato da API
+    public function contaAtiva(): bool
+    {
+        return (bool) $this->is_active && $this->email_verified_at !== null;
     }
 }
