@@ -63,6 +63,8 @@ Para verificar a instalação e o funcionamento da base, acesse http://localhost
 | `sail down` | Para os containers |
 | `sail artisan migrate:fresh --seed` | Recria o banco com os dados iniciais, recria as seeds |
 | `sail artisan test` | Executa os testes |
+| `sail bin pint` | Formata o código no padrão do Laravel |
+| `sail bin pint --test` | Verifica se o código está no padrão, sem alterar os arquivos |
 
 ## Solução de problemas
 
