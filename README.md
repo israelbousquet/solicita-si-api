@@ -28,15 +28,10 @@ cp .env.example .env
 
 # 2. Instalar as dependências
 docker run --rm -u "$(id -u):$(id -g)" -v "$(pwd):/var/www/html" -w /var/www/html \
-    laravelsail/php83-composer:latest composer install --ignore-platform-reqs
-
-# 3. Subir os containers e preparar o banco de dados
-./vendor/bin/sail up -d
-./vendor/bin/sail artisan key:generate
-./vendor/bin/sail artisan migrate --seed
+    laravelsail/php83-composer:latest composer install --ignore-platform-reqs --no-scripts
 ```
 
-Para verificar a instalação e o funcionamento da base, acesse http://localhost/api/tipo-pedidos. A resposta deve listar os tipos de solicitação cadastrados.
+O passo 2 apenas baixa as dependências. Os scripts do Composer são executados no passo 3, já com a versão de PHP do projeto.
 
 ### Atalho para o Sail
 
@@ -46,13 +41,27 @@ Para evitar digitar `./vendor/bin/sail` a cada comando, configure o alias no ter
 alias sail='sh $([ -f sail ] && echo sail || echo vendor/bin/sail)'
 ```
 
+Sem o alias, substitua `sail` por `./vendor/bin/sail` nos comandos seguintes.
+
+### Subir a aplicação
+
+```bash
+# 3. Subir os containers e preparar o banco de dados
+sail up -d
+sail composer install
+sail artisan key:generate
+sail artisan migrate --seed
+```
+
+Para verificar a instalação e o funcionamento da base, acesse http://localhost/api/tipo-pedidos. A resposta deve listar os tipos de solicitação cadastrados.
+
 ## Comandos úteis
 
 | Comando | Descrição |
 | --- | --- |
 | `sail up -d` | Inicia os containers |
 | `sail down` | Para os containers |
-| `sail artisan migrate:fresh --seed` | Recria o banco com os dados iniciais |
+| `sail artisan migrate:fresh --seed` | Recria o banco com os dados iniciais, recria as seeds |
 | `sail artisan test` | Executa os testes |
 
 ## Solução de problemas
