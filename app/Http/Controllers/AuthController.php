@@ -25,7 +25,7 @@ class AuthController extends Controller
             ], 401);
         }
 
-        if (! $user()->contaAtiva()) {
+        if (! $user->contaAtiva()) {
             return response()->json([
                 'message' => 'Conta do usuário inativa ou e-mail não verificado.',
             ], 403);
