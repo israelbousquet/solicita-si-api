@@ -53,8 +53,6 @@ sail artisan key:generate
 sail artisan migrate --seed
 ```
 
-Para verificar a instalação e o funcionamento da base, acesse http://localhost/api/tipo-pedidos. A resposta deve listar os tipos de solicitação cadastrados.
-
 ## Comandos úteis
 
 | Comando | Descrição |
