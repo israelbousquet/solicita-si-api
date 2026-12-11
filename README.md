@@ -8,8 +8,22 @@ O projeto é desenvolvido como Trabalho de Conclusão de Curso, a partir da espe
 
 - PHP 8.3+
 - Laravel 13
+- Laravel Sanctum
 - MySQL 8.4
 - Laravel Sail (Docker)
+
+## Status das rotas
+ 
+| Rota | Descrição | Status |
+| --- | --- | --- |
+| `POST /api/login` | Login por matrícula e senha, retorna um token | ✅ Implementada |
+| `POST /api/logout` | Revoga o token atual | ✅ Implementada |
+| `GET /api/user` | Dados do usuário autenticado | ✅ Implementada |
+| `GET /api/tipo-pedidos` | Lista os tipos de pedido | ✅ Implementada |
+| `GET/PUT /api/users/{id}` | Detalhes e atualização da própria conta | 🚧 Em desenvolvimento |
+| `/api/pedidos` | CRUD de pedidos do usuário autenticado | 🚧 Em desenvolvimento |
+ 
+Exceto o login, todas as rotas exigem o token no cabeçalho `Authorization: Bearer <token>`. Contas inativas ou com e-mail não verificado recebem `403`.
 
 ## Pré-requisitos
 
@@ -53,13 +67,51 @@ sail artisan key:generate
 sail artisan migrate --seed
 ```
 
+A API fica disponível em http://localhost.
+
+## Testando a API
+ 
+### Testes automatizados
+ 
+```bash
+sail artisan test
+```
+ 
+### Teste manual
+ 
+O seeder cria um usuário de teste, ativo e com e-mail verificado
+ 
+| Matrícula | Senha |
+| --- | --- |
+| `1234567899` | `password` |
+ 
+Os comandos abaixo funcionam no terminal do Codespaces, no WSL2 ou no Git Bash.
+ 
+```bash
+# Logar na conta e buscar access_token
+curl -X POST http://localhost/api/login \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/json" \
+  -d '{"matricula":"1234567899","password":"password"}'
+ 
+# Opcional: guardar token em variável no terminal
+TOKEN="xxx"
+ 
+# Rota disponível com proteção Sanctum
+curl http://localhost/api/tipo-pedidos \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer $TOKEN"
+```
+ 
+Sem o cabeçalho `Authorization`, a resposta é `401`.
+
 ## Comandos úteis
 
 | Comando | Descrição |
 | --- | --- |
 | `sail up -d` | Inicia os containers |
 | `sail down` | Para os containers |
-| `sail artisan migrate:fresh --seed` | Recria o banco com os dados iniciais, recria as seeds |
+| `sail artisan migrate:fresh --seed` | Apaga e recria o banco com os dados das seeds |
 | `sail artisan test` | Executa os testes |
 | `sail bin pint` | Formata o código no padrão do Laravel |
 | `sail bin pint --test` | Verifica se o código está no padrão, sem alterar os arquivos |
@@ -71,3 +123,4 @@ sail artisan migrate --seed
 | Porta 3306 em uso | Defina `FORWARD_DB_PORT=3307` no `.env` |
 | Porta 80 em uso | Defina `APP_PORT=8080` no `.env` e acesse http://localhost:8080 |
 | Banco sem usuário ou sem tabelas após alterar o `.env` | Execute `sail down -v` para recriar o volume do banco e repita o passo 3 |
+| Erro de matrícula duplicada ao rodar o seeder de novo | Use `sail artisan migrate:fresh --seed` |
