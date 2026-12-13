@@ -20,7 +20,7 @@ O projeto é desenvolvido como Trabalho de Conclusão de Curso, a partir da espe
 | `POST /api/logout` | Revoga o token atual | ✅ Implementada |
 | `GET /api/user` | Dados do usuário autenticado | ✅ Implementada |
 | `GET /api/tipo-pedidos` | Lista os tipos de pedido | ✅ Implementada |
-| `GET/PUT /api/users/{id}` | Detalhes e atualização da própria conta | 🚧 Em desenvolvimento |
+| `GET/PUT /api/users/{id}` | Detalhes e atualização da própria conta | ✅ Implementada |
 | `/api/pedidos` | CRUD de pedidos do usuário autenticado | 🚧 Em desenvolvimento |
  
 Exceto o login, todas as rotas exigem o token no cabeçalho `Authorization: Bearer <token>`. Contas inativas ou com e-mail não verificado recebem `403`.
