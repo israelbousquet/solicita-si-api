@@ -49,6 +49,12 @@ O passo 2 apenas baixa as dependências. Os scripts do Composer são executados 
 
 ### Atalho para o Sail
 
+Para entrar no projeto rodando no Linux
+
+```bash
+cd /mnt/d/Estudos/tcc-zero/solicita-si
+```
+
 Para evitar digitar `./vendor/bin/sail` a cada comando, configure o alias no terminal:
 
 ```bash
