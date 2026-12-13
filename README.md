@@ -47,13 +47,14 @@ docker run --rm -u "$(id -u):$(id -g)" -v "$(pwd):/var/www/html" -w /var/www/htm
 
 O passo 2 apenas baixa as dependências. Os scripts do Composer são executados no passo 3, já com a versão de PHP do projeto.
 
-### Atalho para o Sail
+### Linux
 
 Para entrar no projeto rodando no Linux
 
 ```bash
 cd /mnt/d/Estudos/tcc-zero/solicita-si
 ```
+### Atalho para o Sail
 
 Para evitar digitar `./vendor/bin/sail` a cada comando, configure o alias no terminal:
 
