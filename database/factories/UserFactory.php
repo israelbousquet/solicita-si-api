@@ -46,6 +46,15 @@ class UserFactory extends Factory
         });
     }
 
+    public function not_admin(): static
+    {
+        return $this->state(function (array $attributes) {
+            return [
+                'is_admin' => false,
+            ];
+        });
+    }
+
     public function unverified(): static
     {
         return $this->state(fn (array $attributes) => [

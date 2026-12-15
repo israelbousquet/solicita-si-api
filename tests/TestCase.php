@@ -17,4 +17,11 @@ abstract class TestCase extends BaseTestCase
 
         return $token;
     }
+
+    protected function rotaUser(User $user): string
+    {
+        $rota = '/api/users/'.$user->id;
+
+        return $rota;
+    }
 }
