@@ -9,7 +9,6 @@ use Tests\TestCase;
 
 class PedidoTest extends TestCase
 {
-    // Refresh para utilizar banco de teste, conseguindo recriar a cada execução
     use RefreshDatabase;
 
     public function test_impede_excluir_tipo_pedido_vinculado_pedido(): void

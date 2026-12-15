@@ -2,13 +2,12 @@
 
 namespace Tests\Feature;
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class CheckAccountTest extends TestCase
 {
-
     use RefreshDatabase;
 
     public function test_get_tipo_pedido_inativo(): void

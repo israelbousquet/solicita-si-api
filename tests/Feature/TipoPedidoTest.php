@@ -11,7 +11,6 @@ use Tests\TestCase;
 
 class TipoPedidoTest extends TestCase
 {
-    // Refresh para utilizar banco de teste, conseguindo recriar a cada execução
     use RefreshDatabase;
 
     protected function setUp(): void
