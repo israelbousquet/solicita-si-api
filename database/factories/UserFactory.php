@@ -46,7 +46,7 @@ class UserFactory extends Factory
         });
     }
 
-    public function not_admin(): static
+    public function notAdmin(): static
     {
         return $this->state(function (array $attributes) {
             return [
